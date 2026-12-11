@@ -1,0 +1,99 @@
+/* TeamFlow Design System Tokens */
+:root {
+  /* Brand & Palette */
+  --tf-primary: #8b7cf6;
+  --tf-primary-hover: #7666eb;
+  --tf-primary-active: #6555df;
+  --tf-primary-soft: #f1eefe;
+  --tf-primary-border: #dcd7fc;
+
+  --tf-secondary: #20233a;
+  --tf-bg: #f8f8fc;
+  --tf-surface: #ffffff;
+  --tf-surface-subtle: #f3f2fa;
+  --tf-surface-hover: #f6f5fc;
+
+  --tf-text: #25263a;
+  --tf-text-secondary: #85869a;
+  --tf-text-muted: #a1a2b5;
+
+  --tf-border: #eae9f2;
+  --tf-border-strong: #d7d5e8;
+
+  /* Semantic Colors */
+  --tf-success: #16a34a;
+  --tf-success-bg: #ecfdf5;
+  --tf-success-border: #bbf7d0;
+
+  --tf-warning: #d97706;
+  --tf-warning-bg: #fffbeb;
+  --tf-warning-border: #fde68a;
+
+  --tf-danger: #dc2626;
+  --tf-danger-bg: #fef2f2;
+  --tf-danger-border: #fecaca;
+
+  --tf-info: #4f46e5;
+  --tf-info-bg: #eef2ff;
+
+  /* Typography */
+  --tf-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+
+  /* Shadows */
+  --tf-shadow-xs: 0 1px 2px rgba(32, 35, 58, 0.04);
+  --tf-shadow-sm: 0 2px 8px rgba(32, 35, 58, 0.05), 0 1px 2px rgba(32, 35, 58, 0.03);
+  --tf-shadow-md: 0 10px 28px -6px rgba(32, 35, 58, 0.09), 0 4px 12px -4px rgba(139, 124, 246, 0.08);
+  --tf-shadow-lg: 0 22px 48px -12px rgba(32, 35, 58, 0.14), 0 8px 20px -8px rgba(139, 124, 246, 0.12);
+
+  /* Radii */
+  --tf-radius-sm: 8px;
+  --tf-radius-md: 12px;
+  --tf-radius-lg: 16px;
+  --tf-radius-xl: 22px;
+  --tf-radius-full: 9999px;
+
+  /* Motion */
+  --tf-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --tf-ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --tf-duration-fast: 150ms;
+  --tf-duration-normal: 240ms;
+  --tf-duration-slow: 420ms;
+}
+
+/* Optional Dark Theme (Light lavender-white remains default) */
+[data-theme='dark'] {
+  --tf-primary: #9b8df8;
+  --tf-primary-hover: #aca0fa;
+  --tf-primary-active: #8373f0;
+  --tf-primary-soft: rgba(155, 141, 248, 0.14);
+  --tf-primary-border: rgba(155, 141, 248, 0.32);
+
+  --tf-secondary: #151728;
+  --tf-bg: #111322;
+  --tf-surface: #1a1d32;
+  --tf-surface-subtle: #222640;
+  --tf-surface-hover: #262a47;
+
+  --tf-text: #f2f2fa;
+  --tf-text-secondary: #a1a3ba;
+  --tf-text-muted: #767892;
+
+  --tf-border: #2b2f4c;
+  --tf-border-strong: #393e62;
+
+  --tf-success: #4ade80;
+  --tf-success-bg: rgba(34, 197, 94, 0.14);
+  --tf-success-border: rgba(34, 197, 94, 0.3);
+
+  --tf-warning: #fbbf24;
+  --tf-warning-bg: rgba(245, 158, 11, 0.14);
+  --tf-warning-border: rgba(245, 158, 11, 0.3);
+
+  --tf-danger: #f87171;
+  --tf-danger-bg: rgba(239, 68, 68, 0.14);
+  --tf-danger-border: rgba(239, 68, 68, 0.3);
+
+  --tf-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+  --tf-shadow-md: 0 12px 28px rgba(0, 0, 0, 0.36);
+  --tf-shadow-lg: 0 24px 48px rgba(0, 0, 0, 0.5);
+}

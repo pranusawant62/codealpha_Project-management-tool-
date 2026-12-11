@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TeamFlow — Bring Your Team. Build Something Great.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/landing.css">
+</head>
+<body>
+  <!-- Initial Brand Intro Overlay -->
+  <div id="brand-intro" class="intro-overlay is-hidden" aria-hidden="true">
+    <div class="intro-content">
+      <div class="intro-logo">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="18" rx="2"></rect>
+          <rect x="14" y="3" width="7" height="11" rx="2"></rect>
+        </svg>
+      </div>
+      <h2 class="intro-brand">TeamFlow</h2>
+      <p class="intro-tagline">Bring Your Team. Build Something Great.</p>
+    </div>
+  </div>
+
+  <!-- Subtle Ambient Shapes -->
+  <div class="landing-bg-canvas" aria-hidden="true">
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="landing-header">
+    <div class="container nav-inner">
+      <a href="/" class="brand-mark" aria-label="TeamFlow Home">
+        <span class="brand-icon-box">
+          <i data-lucide="kanban" style="width:18px;height:18px;"></i>
+        </span>
+        <span>TeamFlow</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#solutions" class="nav-link">Solutions</a>
+        <a href="#how-it-works" class="nav-link">How It Works</a>
+        <a href="#pricing" class="nav-link">Pricing</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="/login" class="btn btn-ghost" id="nav-login-link">Login</a>
+        <a href="/signup" class="btn btn-primary" id="nav-signup-link">Get Started</a>
+        <button type="button" class="btn btn-ghost btn-icon mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+          <i data-lucide="menu" style="width:20px;height:20px;"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav-drawer" id="mobile-nav-drawer">
+      <div class="mobile-nav-drawer-inner">
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#solutions" class="nav-link">Solutions</a>
+        <a href="#how-it-works" class="nav-link">How It Works</a>
+        <a href="#pricing" class="nav-link">Pricing</a>
+        <a href="/login" class="btn btn-secondary">Login</a>
+        <a href="/signup" class="btn btn-primary">Get Started Free</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-header">
+          <div class="hero-pill hero-stagger hero-stagger-1">
+            <i data-lucide="sparkles" style="width:14px;height:14px;"></i>
+            <span>Bring Your Team. Build Something Great.</span>
+          </div>
+          <h1 class="hero-title hero-stagger hero-stagger-2">
+            Make Every Project <span class="hero-title-accent">a Success.</span>
+          </h1>
+          <p class="hero-subtitle hero-stagger hero-stagger-3">
+            Plan projects, organize tasks, collaborate with your team and achieve more together with TeamFlow.
+          </p>
+          <div class="hero-cta-group hero-stagger hero-stagger-4">
+            <a href="/signup" class="btn btn-primary btn-lg">
+              <span>Get Started Free</span>
+              <i data-lucide="arrow-right" style="width:17px;height:17px;"></i>
+            </a>
+            <a href="#features" class="btn btn-secondary btn-lg">
+              <span>Explore Features</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Animated Dashboard Preview + Floating Notification Previews -->
+        <div class="preview-stage hero-stagger hero-stagger-5">
+          <div class="floating-notif floating-notif-left" aria-hidden="true">
+            <span class="avatar avatar-sm" style="background:#8B7CF6;">MK</span>
+            <div>
+              <div style="font-weight:600;color:var(--tf-text);">Maya mentioned @Alex</div>
+              <div style="font-size:11.5px;color:var(--tf-text-secondary);">API Sprint &middot; Just now</div>
+            </div>
+          </div>
+
+          <div class="floating-notif floating-notif-right" aria-hidden="true">
+            <span style="width:28px;height:28px;border-radius:8px;background:var(--tf-success-bg);color:var(--tf-success);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <i data-lucide="check-circle-2" style="width:15px;height:15px;"></i>
+            </span>
+            <div>
+              <div style="font-weight:600;color:var(--tf-text);">Release v2.4 hit 86%</div>
+              <div style="font-size:11.5px;color:var(--tf-text-secondary);">18 of 21 tasks completed</div>
+            </div>
+          </div>
+
+          <div class="preview-shell" id="dashboard-preview" aria-label="TeamFlow Workspace Live Preview">
+            <div class="preview-topbar">
+              <div class="preview-dots" aria-hidden="true">
+                <span class="preview-dot"></span>
+                <span class="preview-dot"></span>
+                <span class="preview-dot"></span>
+              </div>
+              <div class="preview-tabs" role="tablist" aria-label="Preview workspace views">
+                <button type="button" class="preview-tab is-active" data-preview-tab="board" role="tab" aria-selected="true">Kanban Board</button>
+                <button type="button" class="preview-tab" data-preview-tab="overview" role="tab" aria-selected="false">Projects</button>
+                <button type="button" class="preview-tab" data-preview-tab="calendar" role="tab" aria-selected="false">Calendar</button>
+                <button type="button" class="preview-tab" data-preview-tab="analytics" role="tab" aria-selected="false">Analytics</button>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <button type="button" class="btn btn-ghost btn-sm" id="preview-autoplay-toggle" aria-label="Pause preview slider" style="padding:4px 9px;font-size:12px;">
+                  <i data-lucide="pause" style="width:13px;height:13px;"></i>
+                  <span>Pause</span>
+                </button>
+                <div style="display:flex;align-items:center;">
+                  <span class="avatar avatar-sm" style="background:#8B7CF6;border:2px solid #fff;">AR</span>
+                  <span class="avatar avatar-sm" style="background:#14B8A6;border:2px solid #fff;margin-left:-6px;">MK</span>
+                  <span class="avatar avatar-sm" style="background:#F59E0B;border:2px solid #fff;margin-left:-6px;">JL</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="preview-body">
+              <aside class="preview-sidebar" aria-hidden="true">
+                <div class="preview-nav-item"><i data-lucide="layout-dashboard" style="width:15px;height:15px;"></i> Overview</div>
+                <div class="preview-nav-item is-active"><i data-lucide="folder-kanban" style="width:15px;height:15px;"></i> My Projects</div>
+                <div class="preview-nav-item"><i data-lucide="calendar" style="width:15px;height:15px;"></i> Calendar</div>
+                <div class="preview-nav-item"><i data-lucide="message-circle" style="width:15px;height:15px;"></i> Messages</div>
+                <div class="preview-nav-item"><i data-lucide="bar-chart-3" style="width:15px;height:15px;"></i> Analytics</div>
+                <div class="preview-nav-item"><i data-lucide="users" style="width:15px;height:15px;"></i> Team</div>
+              </aside>
+
+              <div class="preview-main">
+                <!-- Slide 1: Kanban Board -->
+                <div class="preview-panel is-active" data-preview-panel="board">
+                  <div class="preview-kanban">
+                    <div class="preview-col">
+                      <div class="preview-col-head"><span>TO DO</span><span>2</span></div>
+                      <div class="preview-task">
+                        <div class="preview-task-title">Design onboarding checklist</div>
+                        <div style="font-size:11.5px;color:var(--tf-text-secondary);margin-bottom:8px;">Subtasks: 2 / 4</div>
+                        <div class="preview-task-meta">
+                          <span class="badge badge-priority-high">High</span>
+                          <span class="avatar avatar-sm" style="background:#8B7CF6;">AR</span>
+                        </div>
+                      </div>
+                      <div class="preview-task">
+                        <div class="preview-task-title">API webhook docs</div>
+                        <div class="preview-task-meta">
+                          <span class="badge badge-priority-medium">Medium</span>
+                          <span class="avatar avatar-sm" style="background:#14B8A6;">MK</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="preview-col">
+                      <div class="preview-col-head"><span>IN PROGRESS</span><span>2</span></div>
+                      <div class="preview-task">
+                        <div class="preview-task-title">Real-time team messaging</div>
+                        <div style="font-size:11.5px;color:var(--tf-text-secondary);margin-bottom:8px;">3 comments &middot; 1 file</div>
+                        <div class="preview-task-meta">
+                          <span class="badge badge-priority-urgent">Urgent</span>
+                          <span class="avatar avatar-sm" style="background:#F59E0B;">JL</span>
+                        </div>
+                      </div>
+                      <div class="preview-task">
+                        <div class="preview-task-title">Workspace RBAC permissions</div>
+                        <div class="preview-task-meta">
+                          <span class="badge badge-priority-medium">Medium</span>
+                          <span class="avatar avatar-sm" style="background:#8B7CF6;">AR</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="preview-col">
+                      <div class="preview-col-head"><span>DONE</span><span>2</span></div>
+                      <div class="preview-task">
+                        <div class="preview-task-title">Template engine &amp; auth</div>
+                        <div class="preview-task-meta">
+                          <span class="badge badge-status-done">Completed</span>
+                          <span class="avatar avatar-sm" style="background:#14B8A6;">MK</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Slide 2: Project Cards & Progress -->
+                <div class="preview-panel" data-preview-panel="overview">
+                  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;">
+                    <div class="preview-task" style="margin:0;padding:16px;">
+                      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                        <strong style="font-size:14px;">Core Web Platform</strong>
+                        <span class="badge badge-status-todo">Active</span>
+                      </div>
+                      <div style="font-size:12px;color:var(--tf-text-secondary);margin-bottom:10px;">18 / 21 tasks complete</div>
+                      <progress class="tf-progress" value="86" max="100"></progress>
+                    </div>
+                    <div class="preview-task" style="margin:0;padding:16px;">
+                      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                        <strong style="font-size:14px;">Q4 Product Launch</strong>
+                        <span class="badge badge-status-in_progress">In Flight</span>
+                      </div>
+                      <div style="font-size:12px;color:var(--tf-text-secondary);margin-bottom:10px;">9 / 14 tasks complete</div>
+                      <progress class="tf-progress" value="64" max="100"></progress>
+                    </div>
+                    <div class="preview-task" style="margin:0;padding:16px;">
+                      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                        <strong style="font-size:14px;">Design System v3</strong>
+                        <span class="badge badge-status-done">Shipped</span>
+                      </div>
+                      <div style="font-size:12px;color:var(--tf-text-secondary);margin-bottom:10px;">12 / 12 tasks complete</div>
+                      <progress class="tf-progress" value="100" max="100"></progress>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Slide 3: Calendar Preview -->
+                <div class="preview-panel" data-preview-panel="calendar">
+                  <div class="preview-task" style="margin:0;padding:16px;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                      <strong style="font-size:14px;">Upcoming Sprint Milestones</strong>
+                      <span class="badge badge-status-todo">This Week</span>
+                    </div>
+                    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:12px;">
+                      <div style="padding:10px;border:1px solid var(--tf-border);border-radius:8px;background:var(--tf-bg);">
+                        <strong>Mon 14</strong>
+                        <div class="badge badge-priority-high" style="margin-top:6px;">API Freeze</div>
+                      </div>
+                      <div style="padding:10px;border:1px solid var(--tf-border);border-radius:8px;background:var(--tf-bg);">
+                        <strong>Tue 15</strong>
+                        <div class="badge badge-status-todo" style="margin-top:6px;">Design QA</div>
+                      </div>
+                      <div style="padding:10px;border:1px solid var(--tf-border);border-radius:8px;background:var(--tf-bg);">
+                        <strong>Thu 17</strong>
+                        <div class="badge badge-priority-urgent" style="margin-top:6px;">Beta Release</div>
+                      </div>
+                      <div style="padding:10px;border:1px solid var(--tf-border);border-radius:8px;background:var(--tf-bg);">
+                        <strong>Fri 18</strong>
+                        <div class="badge badge-status-done" style="margin-top:6px;">Retrospective</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Slide 4: Analytics Preview -->
+                <div class="preview-panel" data-preview-panel="analytics">
+                  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px;">
+                    <div class="preview-task" style="margin:0;">
+                      <div style="font-size:12px;color:var(--tf-text-secondary);">Completion Rate</div>
+                      <div style="font-size:24px;font-weight:700;color:var(--tf-primary);">82%</div>
+                    </div>
+                    <div class="preview-task" style="margin:0;">
+                      <div style="font-size:12px;color:var(--tf-text-secondary);">On-Time Delivery</div>
+                      <div style="font-size:24px;font-weight:700;color:var(--tf-success);">94%</div>
+                    </div>
+                    <div class="preview-task" style="margin:0;">
+                      <div style="font-size:12px;color:var(--tf-text-secondary);">Overdue Tasks</div>
+                      <div style="font-size:24px;font-weight:700;color:var(--tf-danger);">1</div>
+                    </div>
+                  </div>
+                  <div class="preview-task" style="margin:0;">
+                    <div style="font-size:13px;font-weight:600;margin-bottom:8px;">Team Velocity &amp; Workload Balance</div>
+                    <progress class="tf-progress" value="82" max="100"></progress>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trusted Teams Style Workflow Strip (No Fake Claims) -->
+    <section class="trusted-strip reveal-on-scroll">
+      <div class="container">
+        <div class="trusted-label">Crafted for modern collaborative squads</div>
+        <div class="trusted-pills">
+          <span class="trusted-pill"><i data-lucide="code-2" style="width:16px;height:16px;color:var(--tf-primary);"></i> Engineering Sprints</span>
+          <span class="trusted-pill"><i data-lucide="layers" style="width:16px;height:16px;color:var(--tf-primary);"></i> Product Roadmaps</span>
+          <span class="trusted-pill"><i data-lucide="palette" style="width:16px;height:16px;color:var(--tf-primary);"></i> Design Systems</span>
+          <span class="trusted-pill"><i data-lucide="megaphone" style="width:16px;height:16px;color:var(--tf-primary);"></i> Launch Campaigns</span>
+          <span class="trusted-pill"><i data-lucide="briefcase" style="width:16px;height:16px;color:var(--tf-primary);"></i> Operations Teams</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <span class="section-eyebrow">Features</span>
+          <h2 class="section-title">Everything your workspace needs, built as one unified system</h2>
+          <p class="section-desc">Designed with the clarity of Linear, the flexibility of Notion, and the flow of Asana.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card reveal-on-scroll reveal-stagger">
+            <div class="feature-icon"><i data-lucide="building-2" style="width:22px;height:22px;"></i></div>
+            <h3>Multi-Workspace &amp; Templates</h3>
+            <p>Create dedicated workspaces for teams or clients and launch projects faster with curated workflow templates.</p>
+          </article>
+
+          <article class="feature-card reveal-on-scroll reveal-stagger">
+            <div class="feature-icon"><i data-lucide="folder-kanban" style="width:22px;height:22px;"></i></div>
+            <h3>Kanban, Subtasks &amp; Dependencies</h3>
+            <p>Drag tasks across Backlog, To Do, In Progress, and Done with checklists, blockers, and live persistence.</p>
+          </article>
+
+          <article class="feature-card reveal-on-scroll reveal-stagger">
+            <div class="feature-icon"><i data-lucide="calendar-days" style="width:22px;height:22px;"></i></div>
+            <h3>Calendar &amp; Deadlines</h3>
+            <p>Visualize every task due date and project milestone on an interactive monthly calendar with overdue tracking.</p>
+          </article>
+
+          <article class="feature-card reveal-on-scroll reveal-stagger">
+            <div class="feature-icon"><i data-lucide="at-sign" style="width:22px;height:22px;"></i></div>
+            <h3>@Mentions, Messaging &amp; Files</h3>
+            <p>Collaborate with real-time project channels, @mention alerts inside comments, and secure file attachments.</p>
+          </article>
+
+          <article class="feature-card reveal-on-scroll reveal-stagger">
+            <div class="feature-icon"><i data-lucide="bar-chart-3" style="width:22px;height:22px;"></i></div>
+            <h3>Live Analytics Dashboard</h3>
+            <p>Monitor priority breakdowns, completion velocity, and team workload calculated directly from MongoDB.</p>
+          </article>
+
+          <article class="feature-card reveal-on-scroll reveal-stagger">
+            <div class="feature-icon"><i data-lucide="shield-check" style="width:22px;height:22px;"></i></div>
+            <h3>Role-Based Access Control</h3>
+            <p>Assign Owner, Admin, Member, or Viewer permissions with JWT security, bcrypt hashing, and private project isolation.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Solutions Section -->
+    <section class="section" id="solutions">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <span class="section-eyebrow">Solutions</span>
+          <h2 class="section-title">Tailored workflows for every department</h2>
+          <p class="section-desc">Start with a structured template or customize your own boards and team permissions.</p>
+        </div>
+
+        <div class="solutions-grid">
+          <div class="solution-card reveal-on-scroll reveal-stagger">
+            <div class="feature-icon"><i data-lucide="terminal" style="width:20px;height:20px;"></i></div>
+            <h3 style="font-size:16.5px;margin-bottom:8px;">Software Engineering</h3>
+            <p style="font-size:13.5px;color:var(--tf-text-secondary);margin:0;">Run two-week sprints, track blocking dependencies, and link technical specs directly on task cards.</p>
+          </div>
+          <div class="solution-card reveal-on-scroll reveal-stagger">
+            <div class="feature-icon"><i data-lucide="compass" style="width:20px;height:20px;"></i></div>
+            <h3 style="font-size:16.5px;margin-bottom:8px;">Product Management</h3>
+            <p style="font-size:13.5px;color:var(--tf-text-secondary);margin:0;">Balance priorities, monitor release completion charts, and align stakeholders with activity timelines.</p>
+          </div>
+          <div class="solution-card reveal-on-scroll reveal-stagger">
+            <div class="feature-icon"><i data-lucide="pen-tool" style="width:20px;height:20px;"></i></div>
+            <h3 style="font-size:16.5px;margin-bottom:8px;">Design &amp; Creative</h3>
+            <p style="font-size:13.5px;color:var(--tf-text-secondary);margin:0;">Attach design mocks, gather feedback with @mentions, and review checklists before handoff.</p>
+          </div>
+          <div class="solution-card reveal-on-scroll reveal-stagger">
+            <div class="feature-icon"><i data-lucide="rocket" style="width:20px;height:20px;"></i></div>
+            <h3 style="font-size:16.5px;margin-bottom:8px;">Marketing &amp; Ops</h3>
+            <p style="font-size:13.5px;color:var(--tf-text-secondary);margin:0;">Coordinate launch calendars, assign campaign deliverables, and chat in real time inside team channels.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <span class="section-eyebrow">How It Works</span>
+          <h2 class="section-title">From kickoff to delivery in four clear steps</h2>
+          <p class="section-desc">Go from an empty board to a synchronized team workspace in under a minute.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card reveal-on-scroll reveal-stagger">
+            <span class="step-num">1</span>
+            <h3>Create a workspace</h3>
+            <p>Set up dedicated workspaces and launch projects from scratch or starter templates.</p>
+          </div>
+          <div class="step-card reveal-on-scroll reveal-stagger">
+            <span class="step-num">2</span>
+            <h3>Invite with RBAC roles</h3>
+            <p>Add teammates by email and assign Owner, Admin, Member, or Viewer access.</p>
+          </div>
+          <div class="step-card reveal-on-scroll reveal-stagger">
+            <span class="step-num">3</span>
+            <h3>Organize &amp; collaborate</h3>
+            <p>Break work into subtasks, link dependencies, upload files, and @mention teammates.</p>
+          </div>
+          <div class="step-card reveal-on-scroll reveal-stagger">
+            <span class="step-num">4</span>
+            <h3>Track live analytics</h3>
+            <p>Follow calendar deadlines, team chat, and real-time completion charts to 100%.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collaboration Spotlight -->
+    <section class="section">
+      <div class="container">
+        <div class="collab-grid reveal-on-scroll">
+          <div>
+            <span class="section-eyebrow">Real-Time Collaboration</span>
+            <h2 class="section-title" style="text-align:left;margin-bottom:14px;">Keep discussions, files, and decisions right next to the work</h2>
+            <p style="font-size:15.5px;color:var(--tf-text-secondary);margin:0;">
+              Eliminate scattered spreadsheets and stale status threads. Every comment, @mention, file upload, and Kanban move updates across connected team members via Socket.IO.
+            </p>
+            <ul class="collab-feature-list">
+              <li><i data-lucide="check" style="width:17px;height:17px;color:var(--tf-primary);"></i> Instant @mention notifications in task comments</li>
+              <li><i data-lucide="check" style="width:17px;height:17px;color:var(--tf-primary);"></i> Dedicated workspace &amp; project team chat channels</li>
+              <li><i data-lucide="check" style="width:17px;height:17px;color:var(--tf-primary);"></i> Secure file attachments with permission checks</li>
+            </ul>
+          </div>
+
+          <div class="collab-mockup" aria-hidden="true">
+            <div class="collab-msg">
+              <span class="avatar avatar-sm" style="background:#8B7CF6;">AR</span>
+              <div>
+                <div style="font-weight:600;margin-bottom:3px;">Alex Rivera <span style="font-weight:400;color:var(--tf-text-muted);">10:14 AM</span></div>
+                <div><span class="mention-tag">@Maya</span> Updated the sprint checklist and attached <strong>release-plan.pdf</strong>.</div>
+              </div>
+            </div>
+            <div class="collab-msg">
+              <span class="avatar avatar-sm" style="background:#14B8A6;">MK</span>
+              <div>
+                <div style="font-weight:600;margin-bottom:3px;">Maya Kim <span style="font-weight:400;color:var(--tf-text-muted);">10:16 AM</span></div>
+                <div>Awesome, moving the task to <strong>In Progress</strong> now!</div>
+              </div>
+            </div>
+            <div class="collab-msg" style="background:var(--tf-primary-soft);border-color:var(--tf-primary-border);">
+              <i data-lucide="bell-ring" style="width:16px;height:16px;color:var(--tf-primary);flex-shrink:0;margin-top:2px;"></i>
+              <div style="font-weight:500;color:var(--tf-primary-active);">Real-time alert delivered via Socket.IO</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <span class="section-eyebrow">Pricing</span>
+          <h2 class="section-title">Simple, transparent plans for every stage</h2>
+          <p class="section-desc">Start free with your team today. Upgrade anytime as your organization scales.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="pricing-card reveal-on-scroll reveal-stagger">
+            <div>
+              <h3 style="font-size:18px;margin-bottom:6px;">Starter</h3>
+              <p style="font-size:13.5px;color:var(--tf-text-secondary);margin:0;">For small teams getting organized.</p>
+            </div>
+            <div class="pricing-price">$0 <span>/ month</span></div>
+            <ul class="pricing-list">
+              <li><i data-lucide="check" style="width:16px;height:16px;color:var(--tf-success);"></i> Unlimited tasks &amp; Kanban boards</li>
+              <li><i data-lucide="check" style="width:16px;height:16px;color:var(--tf-success);"></i> Subtasks &amp; due date calendar</li>
+              <li><i data-lucide="check" style="width:16px;height:16px;color:var(--tf-success);"></i> Real-time notifications</li>
+            </ul>
+            <a href="/signup" class="btn btn-secondary" style="width:100%;">Get Started Free</a>
+          </div>
+
+          <div class="pricing-card is-featured reveal-on-scroll reveal-stagger">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <h3 style="font-size:18px;margin:0;">Pro Team</h3>
+              <span class="badge badge-status-todo">Popular</span>
+            </div>
+            <p style="font-size:13.5px;color:var(--tf-text-secondary);margin:0;">For growing product &amp; engineering squads.</p>
+            <div class="pricing-price">$12 <span>/ user / month</span></div>
+            <ul class="pricing-list">
+              <li><i data-lucide="check" style="width:16px;height:16px;color:var(--tf-primary);"></i> Unlimited workspaces &amp; templates</li>
+              <li><i data-lucide="check" style="width:16px;height:16px;color:var(--tf-primary);"></i> Task dependencies &amp; file attachments</li>
+              <li><i data-lucide="check" style="width:16px;height:16px;color:var(--tf-primary);"></i> Analytics dashboard &amp; team messaging</li>
+              <li><i data-lucide="check" style="width:16px;height:16px;color:var(--tf-primary);"></i> Role-based access control</li>
+            </ul>
+            <a href="/signup" class="btn btn-primary" style="width:100%;">Start Free Workspace</a>
+          </div>
+
+          <div class="pricing-card reveal-on-scroll reveal-stagger">
+            <div>
+              <h3 style="font-size:18px;margin-bottom:6px;">Enterprise</h3>
+              <p style="font-size:13.5px;color:var(--tf-text-secondary);margin:0;">For multi-department organizations.</p>
+            </div>
+            <div class="pricing-price">Custom</div>
+            <ul class="pricing-list">
+              <li><i data-lucide="check" style="width:16px;height:16px;color:var(--tf-success);"></i> Dedicated workspace governance</li>
+              <li><i data-lucide="check" style="width:16px;height:16px;color:var(--tf-success);"></i> Advanced audit timelines</li>
+              <li><i data-lucide="check" style="width:16px;height:16px;color:var(--tf-success);"></i> Priority onboarding support</li>
+            </ul>
+            <a href="/signup" class="btn btn-secondary" style="width:100%;">Contact &amp; Sign Up</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call-to-Action Section -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="about-card reveal-on-scroll">
+          <div>
+            <span class="section-eyebrow" style="color:#c4bafc;">Get Started Today</span>
+            <h2>Bring Your Team. Build Something Great.</h2>
+            <p>
+              Launch your TeamFlow workspace in seconds. Manage multiple projects, track subtasks and dependencies,
+              message teammates in real time, and ship on schedule.
+            </p>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;">
+              <a href="/signup" class="btn btn-primary btn-lg">Create Free Workspace</a>
+              <a href="/login" class="btn btn-secondary btn-lg" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.22);">Sign In</a>
+            </div>
+          </div>
+          <div class="about-metrics">
+            <div class="about-metric">
+              <strong>Kanban + Calendar</strong>
+              <span>Drag-and-drop &amp; deadline planning</span>
+            </div>
+            <div class="about-metric">
+              <strong>Live Socket.IO</strong>
+              <span>Instant chat &amp; @mention alerts</span>
+            </div>
+            <div class="about-metric">
+              <strong>RBAC Safe</strong>
+              <span>Owner, Admin, Member &amp; Viewer</span>
+            </div>
+            <div class="about-metric">
+              <strong>Real Analytics</strong>
+              <span>Workload &amp; completion metrics</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="/" class="brand-mark" style="margin-bottom:12px;">
+            <span class="brand-icon-box">
+              <i data-lucide="kanban" style="width:18px;height:18px;"></i>
+            </span>
+            <span>TeamFlow</span>
+          </a>
+          <p style="font-size:14px;color:var(--tf-text-secondary);max-width:290px;margin:0;">
+            Bring Your Team. Build Something Great. A modern collaborative workspace built for clarity and momentum.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#solutions">Solutions</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Workspace</h4>
+          <ul>
+            <li><a href="/login">Sign In</a></li>
+            <li><a href="/signup">Create Account</a></li>
+            <li><a href="/app">Open Dashboard</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:hello@teamflow.app">hello@teamflow.app</a></li>
+            <li><a href="#about">Security &amp; RBAC</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 TeamFlow. All rights reserved.</span>
+        <span>Bring Your Team. Build Something Great.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/vendor/lucide.min.js"></script>
+  <script type="module" src="/js/landing.js"></script>
+</body>
+</html>

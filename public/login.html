@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — TeamFlow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/auth.css">
+</head>
+<body>
+  <main class="auth-page">
+    <section class="auth-form-panel">
+      <a href="/" class="auth-brand">
+        <span class="auth-brand-icon"><i data-lucide="kanban" style="width:18px;height:18px;"></i></span>
+        <span>TeamFlow</span>
+      </a>
+
+      <h1 class="auth-heading">Welcome back</h1>
+      <p class="auth-subheading">Sign in to access your projects, boards, and team updates.</p>
+
+      <div id="auth-alert" class="form-alert" role="alert"></div>
+
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input
+            class="input"
+            type="email"
+            id="email"
+            name="email"
+            autocomplete="username"
+            spellcheck="false"
+            enterkeyhint="next"
+            placeholder="you@company.com"
+            data-error="email-error"
+            required
+          >
+          <div id="email-error" class="error-msg">Please enter a valid email address.</div>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="input-group">
+            <input
+              class="input"
+              type="password"
+              id="password"
+              name="password"
+              autocomplete="current-password"
+              enterkeyhint="done"
+              placeholder="Enter your password"
+              data-error="password-error"
+              required
+            >
+            <button
+              type="button"
+              class="password-toggle"
+              data-toggle-password="password"
+              aria-label="Show password"
+              aria-pressed="false"
+            >
+              <i data-lucide="eye" style="width:18px;height:18px;"></i>
+            </button>
+          </div>
+          <div id="password-error" class="error-msg">Please enter your password.</div>
+        </div>
+
+        <div class="auth-row">
+          <label class="checkbox-label">
+            <input type="checkbox" id="remember-me" name="rememberMe" checked>
+            <span>Remember me</span>
+          </label>
+          <button type="button" class="text-link" id="forgot-password-btn">Forgot password?</button>
+        </div>
+
+        <button type="submit" class="btn btn-primary auth-submit" id="login-submit">
+          Sign In
+        </button>
+      </form>
+
+      <p class="auth-switch">
+        New to TeamFlow? <a href="/signup" class="text-link">Create an account</a>
+      </p>
+    </section>
+
+    <aside class="auth-showcase" aria-hidden="true">
+      <div class="auth-showcase-glow"></div>
+      <div>
+        <div style="font-size:13px;font-weight:600;color:#c4bafc;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:10px;">
+          TeamFlow Workspace
+        </div>
+        <h2 style="font-size:28px;line-height:1.25;margin-bottom:10px;">Bring Your Team. Build Something Great.</h2>
+        <p style="color:rgba(255,255,255,0.75);font-size:15px;">
+          Real-time Kanban boards, instant team notifications, and clear ownership across every sprint.
+        </p>
+      </div>
+
+      <div class="auth-showcase-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <strong style="font-size:14px;">Mobile App Redesign</strong>
+          <span style="font-size:12px;color:#c4bafc;font-weight:600;">82% Complete</span>
+        </div>
+        <div class="showcase-board-mini">
+          <div class="showcase-col">
+            <div class="showcase-col-title">IN PROGRESS</div>
+            <div class="showcase-task">Kanban Drag Sync</div>
+            <div class="showcase-task">Notification Drawer</div>
+          </div>
+          <div class="showcase-col">
+            <div class="showcase-col-title">DONE</div>
+            <div class="showcase-task">JWT Auth Flow</div>
+            <div class="showcase-task">Design Tokens</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <p class="showcase-quote">
+          "TeamFlow gives our product and engineering squads one calm place to track priorities without endless status meetings."
+        </p>
+        <div style="font-size:13px;color:rgba(255,255,255,0.72);">Product Engineering Teams</div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Forgot Password Modal -->
+  <dialog id="forgot-dialog" class="tf-dialog tf-dialog-sm" closedby="any" aria-labelledby="forgot-title">
+    <div class="dialog-header">
+      <h1 class="dialog-title" id="forgot-title">Reset Password</h1>
+      <button type="button" class="btn btn-ghost btn-icon" data-close-dialog aria-label="Close modal">
+        <i data-lucide="x" style="width:18px;height:18px;"></i>
+      </button>
+    </div>
+    <form id="forgot-form" novalidate>
+      <div class="dialog-body">
+        <p style="font-size:14px;color:var(--tf-text-secondary);margin-bottom:16px;">
+          Enter the email associated with your TeamFlow account and we will prepare password recovery instructions.
+        </p>
+        <div id="forgot-alert" class="form-alert" role="alert"></div>
+        <div class="field" style="margin-bottom:0;">
+          <label for="forgot-email">Email Address</label>
+          <input class="input" type="email" id="forgot-email" autocomplete="email" required placeholder="you@company.com">
+        </div>
+      </div>
+      <div class="dialog-footer">
+        <button type="button" class="btn btn-secondary" data-close-dialog>Cancel</button>
+        <button type="submit" class="btn btn-primary" id="forgot-submit">Send Instructions</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/vendor/lucide.min.js"></script>
+  <script type="module" src="/js/auth.js"></script>
+</body>
+</html>

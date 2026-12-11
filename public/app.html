@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workspace — TeamFlow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Backdrop (mobile) -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <!-- Left Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar" aria-label="Workspace navigation">
+      <div class="sidebar-brand">
+        <a href="/app" class="brand-mark" style="display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--tf-text);">
+          <span style="width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#8B7CF6,#6F5EE8);color:#fff;display:inline-flex;align-items:center;justify-content:center;">
+            <i data-lucide="kanban" style="width:17px;height:17px;"></i>
+          </span>
+          <span>TeamFlow</span>
+        </a>
+        <button type="button" class="btn btn-ghost btn-icon mobile-sidebar-btn" id="close-sidebar-btn" aria-label="Close sidebar">
+          <i data-lucide="x" style="width:18px;height:18px;"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button type="button" class="sidebar-item is-active" data-view="overview">
+          <span class="sidebar-item-left"><i data-lucide="layout-dashboard" style="width:17px;height:17px;"></i><span>Overview</span></span>
+        </button>
+        <button type="button" class="sidebar-item" data-view="tasks">
+          <span class="sidebar-item-left"><i data-lucide="check-square" style="width:17px;height:17px;"></i><span>My Work</span></span>
+        </button>
+        <button type="button" class="sidebar-item" data-view="projects">
+          <span class="sidebar-item-left"><i data-lucide="folder-kanban" style="width:17px;height:17px;"></i><span>My Projects</span></span>
+        </button>
+        <button type="button" class="sidebar-item" data-view="calendar">
+          <span class="sidebar-item-left"><i data-lucide="calendar-days" style="width:17px;height:17px;"></i><span>Calendar</span></span>
+        </button>
+        <button type="button" class="sidebar-item" data-view="team">
+          <span class="sidebar-item-left"><i data-lucide="users" style="width:17px;height:17px;"></i><span>Team</span></span>
+        </button>
+        <button type="button" class="sidebar-item" data-view="messages">
+          <span class="sidebar-item-left"><i data-lucide="message-circle" style="width:17px;height:17px;"></i><span>Messages</span></span>
+        </button>
+        <button type="button" class="sidebar-item" data-view="analytics">
+          <span class="sidebar-item-left"><i data-lucide="bar-chart-3" style="width:17px;height:17px;"></i><span>Analytics</span></span>
+        </button>
+        <button type="button" class="sidebar-item" data-view="notifications">
+          <span class="sidebar-item-left"><i data-lucide="bell" style="width:17px;height:17px;"></i><span>Notifications</span></span>
+          <span class="sidebar-badge is-hidden" id="sidebar-notif-badge">0</span>
+        </button>
+        <button type="button" class="sidebar-item" data-view="settings">
+          <span class="sidebar-item-left"><i data-lucide="settings" style="width:17px;height:17px;"></i><span>Settings</span></span>
+        </button>
+
+        <div class="sidebar-section-label">Quick Projects</div>
+        <div id="sidebar-projects-list" style="display:flex;flex-direction:column;gap:2px;"></div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" class="sidebar-item" id="sidebar-logout-btn" style="color:var(--tf-danger);">
+          <span class="sidebar-item-left"><i data-lucide="log-out" style="width:17px;height:17px;"></i><span>Logout</span></span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <div class="app-main-wrap">
+      <!-- Top Navigation -->
+      <header class="app-topbar">
+        <div class="topbar-left">
+          <button type="button" class="btn btn-ghost btn-icon mobile-sidebar-btn" id="open-sidebar-btn" aria-label="Open navigation menu">
+            <i data-lucide="menu" style="width:20px;height:20px;"></i>
+          </button>
+
+          <!-- Workspace Switcher -->
+          <div class="dropdown-anchor">
+            <button type="button" class="workspace-btn" id="workspace-switcher-btn" aria-expanded="false" aria-label="Switch workspace">
+              <span id="workspace-dot" style="width:9px;height:9px;border-radius:3px;background:var(--tf-primary);flex-shrink:0;"></span>
+              <span class="workspace-btn-name" id="workspace-current-name">Workspace</span>
+              <i data-lucide="chevrons-up-down" style="width:14px;height:14px;color:var(--tf-text-secondary);flex-shrink:0;"></i>
+            </button>
+            <div class="dropdown-menu" id="workspace-dropdown" style="left:0;right:auto;min-width:240px;">
+              <div style="padding:6px 10px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--tf-text-muted);">
+                Workspaces
+              </div>
+              <div id="workspace-dropdown-list"></div>
+              <div class="dropdown-divider"></div>
+              <button type="button" class="dropdown-item" id="new-workspace-menu-btn">
+                <i data-lucide="plus-circle" style="width:15px;height:15px;color:var(--tf-primary);"></i>
+                <span>Create Workspace</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="global-search-wrap">
+            <i data-lucide="search" class="global-search-icon" style="width:16px;height:16px;"></i>
+            <input
+              type="search"
+              id="global-search-input"
+              class="global-search-input"
+              placeholder="Search projects, tasks, or teammates..."
+              aria-label="Global search"
+              autocomplete="off"
+            >
+            <div class="search-results-popover" id="search-results-popover" role="region" aria-label="Search results"></div>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="dropdown-anchor">
+            <button type="button" class="btn btn-primary btn-sm" id="topbar-create-btn" aria-expanded="false">
+              <i data-lucide="plus" style="width:16px;height:16px;"></i>
+              <span>Create</span>
+            </button>
+            <div class="dropdown-menu" id="create-dropdown">
+              <button type="button" class="dropdown-item" id="quick-new-project">
+                <i data-lucide="folder-plus" style="width:16px;height:16px;color:var(--tf-primary);"></i>
+                <span>New Project</span>
+              </button>
+              <button type="button" class="dropdown-item" id="quick-new-template">
+                <i data-lucide="layout-template" style="width:16px;height:16px;color:var(--tf-primary);"></i>
+                <span>From Template</span>
+              </button>
+              <button type="button" class="dropdown-item" id="quick-new-task">
+                <i data-lucide="plus-square" style="width:16px;height:16px;color:var(--tf-primary);"></i>
+                <span>New Task</span>
+              </button>
+              <div class="dropdown-divider"></div>
+              <button type="button" class="dropdown-item" id="quick-new-workspace">
+                <i data-lucide="building-2" style="width:16px;height:16px;color:var(--tf-primary);"></i>
+                <span>New Workspace</span>
+              </button>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-ghost btn-icon notif-trigger" id="notif-bell-btn" aria-label="Open notifications">
+            <i data-lucide="bell" style="width:19px;height:19px;"></i>
+            <span class="notif-count-dot is-hidden" id="topbar-notif-badge">0</span>
+          </button>
+
+          <div class="dropdown-anchor">
+            <button type="button" class="avatar-btn" id="profile-menu-btn" aria-expanded="false">
+              <span class="avatar avatar-sm" id="topbar-user-avatar" style="background:#8B7CF6;">U</span>
+              <span class="avatar-btn-name" id="topbar-user-name">Loading...</span>
+              <i data-lucide="chevron-down" style="width:14px;height:14px;color:var(--tf-text-secondary);"></i>
+            </button>
+            <div class="dropdown-menu" id="profile-dropdown">
+              <div style="padding:8px 11px;">
+                <div style="font-size:13.5px;font-weight:600;" id="dropdown-user-name">User</div>
+                <div style="font-size:12px;color:var(--tf-text-secondary);" id="dropdown-user-email">email</div>
+              </div>
+              <div class="dropdown-divider"></div>
+              <button type="button" class="dropdown-item" id="dropdown-go-settings">
+                <i data-lucide="user-cog" style="width:15px;height:15px;"></i>
+                <span>Profile &amp; Settings</span>
+              </button>
+              <button type="button" class="dropdown-item" id="dropdown-toggle-theme">
+                <i data-lucide="moon" style="width:15px;height:15px;"></i>
+                <span id="theme-toggle-label">Switch to Dark Mode</span>
+              </button>
+              <div class="dropdown-divider"></div>
+              <button type="button" class="dropdown-item" id="dropdown-logout-btn" style="color:var(--tf-danger);">
+                <i data-lucide="log-out" style="width:15px;height:15px;"></i>
+                <span>Logout</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Views -->
+      <main class="app-content">
+        <p class="visually-hidden" id="overview-loading-status" role="status"></p>
+
+        <!-- 1. OVERVIEW VIEW -->
+        <section id="view-overview" class="view-panel is-active">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title" id="welcome-heading">Welcome back!</h1>
+              <p class="page-subtitle">Bring Your Team. Build Something Great. Real-time metrics from your workspace.</p>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary" id="overview-new-task-btn">
+                <i data-lucide="plus" style="width:16px;height:16px;"></i>
+                <span>New Task</span>
+              </button>
+              <button type="button" class="btn btn-primary" id="overview-new-project-btn">
+                <i data-lucide="folder-plus" style="width:16px;height:16px;"></i>
+                <span>New Project</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="stats-grid" id="overview-stats-grid">
+            <div class="stat-card stagger-card">
+              <div>
+                <div class="stat-label">Active Projects</div>
+                <div class="stat-value skel-line" id="stat-active-projects">0</div>
+              </div>
+              <div class="stat-icon skel-circle" style="background:var(--tf-primary-soft);color:var(--tf-primary);">
+                <i data-lucide="rocket" style="width:22px;height:22px;"></i>
+              </div>
+            </div>
+            <div class="stat-card stagger-card">
+              <div>
+                <div class="stat-label">Completed Tasks</div>
+                <div class="stat-value skel-line" id="stat-completed-tasks">0</div>
+              </div>
+              <div class="stat-icon skel-circle" style="background:var(--tf-success-bg);color:var(--tf-success);">
+                <i data-lucide="check-circle-2" style="width:22px;height:22px;"></i>
+              </div>
+            </div>
+            <div class="stat-card stagger-card">
+              <div>
+                <div class="stat-label">Pending Tasks</div>
+                <div class="stat-value skel-line" id="stat-pending-tasks">0</div>
+              </div>
+              <div class="stat-icon skel-circle" style="background:var(--tf-warning-bg);color:var(--tf-warning);">
+                <i data-lucide="clock" style="width:22px;height:22px;"></i>
+              </div>
+            </div>
+            <div class="stat-card stagger-card">
+              <div>
+                <div class="stat-label">Overdue Tasks</div>
+                <div class="stat-value skel-line" id="stat-overdue-tasks">0</div>
+              </div>
+              <div class="stat-icon skel-circle" style="background:var(--tf-danger-bg);color:var(--tf-danger);">
+                <i data-lucide="alert-triangle" style="width:22px;height:22px;"></i>
+              </div>
+            </div>
+            <div class="stat-card stagger-card">
+              <div>
+                <div class="stat-label">Total Projects</div>
+                <div class="stat-value skel-line" id="stat-total-projects">0</div>
+              </div>
+              <div class="stat-icon skel-circle" style="background:var(--tf-info-bg);color:var(--tf-info);">
+                <i data-lucide="folder-kanban" style="width:22px;height:22px;"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <!-- Project Completion Chart -->
+            <div class="panel-card">
+              <div class="panel-card-header">
+                <h2 class="panel-card-title">Project Progress &amp; Completion</h2>
+                <button type="button" class="btn btn-ghost btn-sm" data-nav-view="analytics">Full Analytics</button>
+              </div>
+              <span style="display:block;font-size:12.5px;color:var(--tf-text-secondary);margin-bottom:12px;" id="chart-total-label">0 tasks</span>
+              <div id="completion-chart-container" class="chart-wrap"></div>
+            </div>
+
+            <!-- Upcoming Deadlines -->
+            <div class="panel-card">
+              <div class="panel-card-header">
+                <h2 class="panel-card-title">Upcoming Deadlines</h2>
+                <button type="button" class="btn btn-ghost btn-sm" data-nav-view="calendar">Calendar</button>
+              </div>
+              <div id="upcoming-deadlines-list" class="compact-list"></div>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <!-- Recent Projects -->
+            <div class="panel-card">
+              <div class="panel-card-header">
+                <h2 class="panel-card-title">Recent Projects</h2>
+                <button type="button" class="btn btn-ghost btn-sm" data-nav-view="projects">All projects</button>
+              </div>
+              <div id="recent-projects-list" class="compact-list"></div>
+            </div>
+
+            <!-- My Work (Assigned Tasks) -->
+            <div class="panel-card">
+              <div class="panel-card-header">
+                <h2 class="panel-card-title">My Assigned Work</h2>
+                <button type="button" class="btn btn-ghost btn-sm" data-nav-view="tasks">My Work</button>
+              </div>
+              <div id="my-assigned-list" class="compact-list"></div>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <!-- Recent Activity -->
+            <div class="panel-card">
+              <div class="panel-card-header">
+                <h2 class="panel-card-title">Recent Activity</h2>
+              </div>
+              <div id="recent-activity-list" class="compact-list"></div>
+            </div>
+
+            <!-- Team Snapshot -->
+            <div class="panel-card">
+              <div class="panel-card-header">
+                <h2 class="panel-card-title">Team Members</h2>
+                <button type="button" class="btn btn-ghost btn-sm" data-nav-view="team">Manage Team</button>
+              </div>
+              <div id="overview-team-list" class="compact-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. MY PROJECTS VIEW -->
+        <section id="view-projects" class="view-panel">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">My Projects</h1>
+              <p class="page-subtitle">Launch from templates, track completion, and open Kanban boards.</p>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary" id="projects-template-btn">
+                <i data-lucide="layout-template" style="width:16px;height:16px;"></i>
+                <span>Use Template</span>
+              </button>
+              <button type="button" class="btn btn-primary" id="projects-new-btn">
+                <i data-lucide="folder-plus" style="width:16px;height:16px;"></i>
+                <span>Create Project</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="board-toolbar">
+            <input type="search" class="input" id="projects-search-input" placeholder="Search projects..." style="min-width:240px;">
+            <select class="select" id="projects-status-filter" aria-label="Filter projects by status">
+              <option value="">All Statuses</option>
+              <option value="active">Active</option>
+              <option value="completed">Completed</option>
+              <option value="archived">Archived</option>
+            </select>
+          </div>
+
+          <div id="projects-grid" class="projects-grid"></div>
+        </section>
+
+        <!-- 3. KANBAN PROJECT BOARD VIEW -->
+        <section id="view-board" class="view-panel">
+          <div class="board-header">
+            <div style="display:flex;align-items:flex-start;gap:12px;">
+              <button type="button" class="btn btn-ghost btn-icon" id="board-back-btn" aria-label="Back to projects">
+                <i data-lucide="arrow-left" style="width:18px;height:18px;"></i>
+              </button>
+              <div>
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                  <span id="board-project-color" class="project-color-dot" style="margin-top:0;"></span>
+                  <h1 class="page-title" id="board-project-title" style="margin:0;">Project Board</h1>
+                  <span class="badge badge-status-todo" id="board-completion-badge">0% Done</span>
+                  <span class="badge badge-status-backlog" id="board-role-badge">Member</span>
+                </div>
+                <p class="page-subtitle" id="board-project-desc" style="margin-top:4px;"></p>
+              </div>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <div class="avatar-stack" id="board-members-avatars"></div>
+              <button type="button" class="btn btn-secondary btn-sm" id="board-invite-btn">
+                <i data-lucide="user-plus" style="width:15px;height:15px;"></i>
+                <span>Members &amp; Roles</span>
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="board-edit-project-btn">
+                <i data-lucide="sliders-horizontal" style="width:15px;height:15px;"></i>
+                <span>Settings</span>
+              </button>
+              <button type="button" class="btn btn-primary btn-sm" id="board-add-task-btn">
+                <i data-lucide="plus" style="width:15px;height:15px;"></i>
+                <span>Add Task</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="board-toolbar">
+            <input type="search" class="input" id="board-search-input" placeholder="Search tasks on this board..." style="min-width:210px;">
+            <select class="select" id="board-filter-priority" aria-label="Filter by priority">
+              <option value="">All Priorities</option>
+              <option value="urgent">Urgent</option>
+              <option value="high">High</option>
+              <option value="medium">Medium</option>
+              <option value="low">Low</option>
+            </select>
+            <select class="select" id="board-filter-status" aria-label="Filter by status">
+              <option value="">All Columns</option>
+              <option value="backlog">Backlog</option>
+              <option value="todo">To Do</option>
+              <option value="in_progress">In Progress</option>
+              <option value="done">Done</option>
+            </select>
+            <select class="select" id="board-filter-assignee" aria-label="Filter by assignee">
+              <option value="">All Assignees</option>
+            </select>
+            <select class="select" id="board-filter-due" aria-label="Filter by due date">
+              <option value="">Any Due Date</option>
+              <option value="overdue">Overdue</option>
+              <option value="today">Due Today</option>
+              <option value="week">Due This Week</option>
+              <option value="none">No Due Date</option>
+            </select>
+            <select class="select" id="board-sort-select" aria-label="Sort tasks">
+              <option value="order">Board Order</option>
+              <option value="due_asc">Due Date (Soonest)</option>
+              <option value="due_desc">Due Date (Latest)</option>
+            </select>
+          </div>
+
+          <div class="kanban-board" id="kanban-board">
+            <div class="kanban-column" data-status="backlog">
+              <div class="kanban-col-header">
+                <div class="kanban-col-title">
+                  <span style="width:8px;height:8px;border-radius:50%;background:var(--tf-text-muted);"></span>
+                  <span>BACKLOG</span>
+                  <span class="kanban-col-count" data-count-for="backlog">0</span>
+                </div>
+                <button type="button" class="btn btn-ghost btn-icon btn-sm" data-quick-col="backlog" aria-label="Add task to Backlog">
+                  <i data-lucide="plus" style="width:15px;height:15px;"></i>
+                </button>
+              </div>
+              <div class="kanban-list" data-col-list="backlog"></div>
+            </div>
+
+            <div class="kanban-column" data-status="todo">
+              <div class="kanban-col-header">
+                <div class="kanban-col-title">
+                  <span style="width:8px;height:8px;border-radius:50%;background:var(--tf-primary);"></span>
+                  <span>TO DO</span>
+                  <span class="kanban-col-count" data-count-for="todo">0</span>
+                </div>
+                <button type="button" class="btn btn-ghost btn-icon btn-sm" data-quick-col="todo" aria-label="Add task to To Do">
+                  <i data-lucide="plus" style="width:15px;height:15px;"></i>
+                </button>
+              </div>
+              <div class="kanban-list" data-col-list="todo"></div>
+            </div>
+
+            <div class="kanban-column" data-status="in_progress">
+              <div class="kanban-col-header">
+                <div class="kanban-col-title">
+                  <span style="width:8px;height:8px;border-radius:50%;background:var(--tf-warning);"></span>
+                  <span>IN PROGRESS</span>
+                  <span class="kanban-col-count" data-count-for="in_progress">0</span>
+                </div>
+                <button type="button" class="btn btn-ghost btn-icon btn-sm" data-quick-col="in_progress" aria-label="Add task to In Progress">
+                  <i data-lucide="plus" style="width:15px;height:15px;"></i>
+                </button>
+              </div>
+              <div class="kanban-list" data-col-list="in_progress"></div>
+            </div>
+
+            <div class="kanban-column" data-status="done">
+              <div class="kanban-col-header">
+                <div class="kanban-col-title">
+                  <span style="width:8px;height:8px;border-radius:50%;background:var(--tf-success);"></span>
+                  <span>DONE</span>
+                  <span class="kanban-col-count" data-count-for="done">0</span>
+                </div>
+                <button type="button" class="btn btn-ghost btn-icon btn-sm" data-quick-col="done" aria-label="Add task to Done">
+                  <i data-lucide="plus" style="width:15px;height:15px;"></i>
+                </button>
+              </div>
+              <div class="kanban-list" data-col-list="done"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. MY WORK VIEW -->
+        <section id="view-tasks" class="view-panel">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">My Work</h1>
+              <p class="page-subtitle">Filter, sort, and update tasks across your workspace.</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="mytasks-new-btn">
+              <i data-lucide="plus" style="width:16px;height:16px;"></i>
+              <span>New Task</span>
+            </button>
+          </div>
+
+          <div class="board-toolbar">
+            <input type="search" class="input" id="mytasks-search" placeholder="Search tasks..." style="min-width:200px;">
+            <select class="select" id="mytasks-scope">
+              <option value="assigned">Assigned to Me</option>
+              <option value="all">All Project Tasks</option>
+            </select>
+            <select class="select" id="mytasks-status">
+              <option value="">All Statuses</option>
+              <option value="backlog">Backlog</option>
+              <option value="todo">To Do</option>
+              <option value="in_progress">In Progress</option>
+              <option value="done">Done</option>
+            </select>
+            <select class="select" id="mytasks-priority">
+              <option value="">All Priorities</option>
+              <option value="urgent">Urgent</option>
+              <option value="high">High</option>
+              <option value="medium">Medium</option>
+              <option value="low">Low</option>
+            </select>
+            <select class="select" id="mytasks-due">
+              <option value="">Any Due Date</option>
+              <option value="overdue">Overdue</option>
+              <option value="today">Due Today</option>
+              <option value="week">Due This Week</option>
+            </select>
+            <select class="select" id="mytasks-sort">
+              <option value="updated">Recently Updated</option>
+              <option value="due_asc">Due Date (Soonest)</option>
+              <option value="due_desc">Due Date (Latest)</option>
+            </select>
+          </div>
+
+          <div id="mytasks-list" class="compact-list"></div>
+        </section>
+
+        <!-- 5. CALENDAR VIEW -->
+        <section id="view-calendar" class="view-panel">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Calendar &amp; Deadlines</h1>
+              <p class="page-subtitle">Track task due dates and project milestones across the month.</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="calendar-new-task-btn">
+              <i data-lucide="plus" style="width:16px;height:16px;"></i>
+              <span>Schedule Task</span>
+            </button>
+          </div>
+
+          <div class="calendar-controls">
+            <h2 id="calendar-month-title" style="font-size:18px;font-weight:700;margin:0;">Month Year</h2>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="btn btn-secondary btn-sm" id="calendar-prev-btn">Prev</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="calendar-today-btn">Today</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="calendar-next-btn">Next</button>
+            </div>
+          </div>
+
+          <div class="calendar-grid-wrap">
+            <div class="calendar-grid" id="calendar-grid"></div>
+          </div>
+        </section>
+
+        <!-- 6. TEAM MEMBERS VIEW -->
+        <section id="view-team" class="view-panel">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Team Members</h1>
+              <p class="page-subtitle">Manage project roles, invitations, and each member's assigned workload.</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="team-invite-btn">
+              <i data-lucide="user-plus" style="width:16px;height:16px;"></i>
+              <span>Invite Member</span>
+            </button>
+          </div>
+          <div id="team-members-grid" class="team-grid"></div>
+        </section>
+
+        <!-- 7. TEAM MESSAGES VIEW -->
+        <section id="view-messages" class="view-panel">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Messages</h1>
+              <p class="page-subtitle">Real-time team channels for workspace and project discussions.</p>
+            </div>
+          </div>
+
+          <div class="messages-layout">
+            <aside class="messages-channels">
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--tf-text-muted);padding:4px 8px 8px;">
+                Channels
+              </div>
+              <div id="messages-channel-list" style="display:flex;flex-direction:column;gap:4px;"></div>
+            </aside>
+            <div class="messages-main">
+              <div class="messages-header">
+                <strong id="messages-channel-title" style="font-size:15px;"># general</strong>
+                <span style="font-size:12px;color:var(--tf-text-secondary);">Live Socket.IO</span>
+              </div>
+              <div class="messages-feed" id="messages-feed"></div>
+              <form class="messages-compose" id="message-compose-form">
+                <input type="text" class="input" id="message-compose-input" placeholder="Send a message to the team..." required maxlength="2000">
+                <button type="submit" class="btn btn-primary" id="message-send-btn">Send</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. ANALYTICS DASHBOARD VIEW -->
+        <section id="view-analytics" class="view-panel">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Analytics</h1>
+              <p class="page-subtitle">Live task velocity, priority breakdown, and team workload distribution.</p>
+            </div>
+          </div>
+
+          <div class="stats-grid" id="analytics-kpi-grid"></div>
+
+          <div class="dashboard-grid">
+            <div class="panel-card">
+              <div class="panel-card-header">
+                <h2 class="panel-card-title">Status &amp; Completion Overview</h2>
+              </div>
+              <div id="analytics-status-chart"></div>
+            </div>
+            <div class="panel-card">
+              <div class="panel-card-header">
+                <h2 class="panel-card-title">Priority Breakdown</h2>
+              </div>
+              <div id="analytics-priority-chart"></div>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="panel-card">
+              <div class="panel-card-header">
+                <h2 class="panel-card-title">Project Completion Progress</h2>
+              </div>
+              <div id="analytics-projects-chart" class="compact-list"></div>
+            </div>
+            <div class="panel-card">
+              <div class="panel-card-header">
+                <h2 class="panel-card-title">Team Workload Distribution</h2>
+              </div>
+              <div id="analytics-workload-chart" class="compact-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. NOTIFICATIONS VIEW -->
+        <section id="view-notifications" class="view-panel">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Notifications</h1>
+              <p class="page-subtitle">Real-time alerts for assignments, @mentions, comments, files, and invites.</p>
+            </div>
+            <button type="button" class="btn btn-secondary" id="notif-page-mark-all">
+              <i data-lucide="check-check" style="width:16px;height:16px;"></i>
+              <span>Mark All Read</span>
+            </button>
+          </div>
+          <div class="panel-card" style="padding:0;overflow:hidden;">
+            <div id="notifications-page-list"></div>
+          </div>
+        </section>
+
+        <!-- 10. SETTINGS & PROFILE VIEW -->
+        <section id="view-settings" class="view-panel">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Profile &amp; Settings</h1>
+              <p class="page-subtitle">Manage your account details, security, and appearance.</p>
+            </div>
+          </div>
+
+          <div class="settings-grid">
+            <div class="panel-card">
+              <div class="panel-card-header">
+                <h2 class="panel-card-title">Profile Details</h2>
+              </div>
+              <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;">
+                <span class="avatar avatar-lg" id="settings-avatar-preview" style="background:#8B7CF6;">U</span>
+                <div>
+                  <div style="font-weight:600;font-size:16px;" id="settings-name-preview">User</div>
+                  <div style="font-size:13px;color:var(--tf-text-secondary);" id="settings-email-preview">user@example.com</div>
+                </div>
+              </div>
+
+              <div id="profile-alert" class="form-alert" role="alert"></div>
+              <form id="profile-form" novalidate>
+                <div class="field">
+                  <label for="settings-name">Full Name</label>
+                  <input class="input" type="text" id="settings-name" required minlength="2">
+                </div>
+                <div class="field">
+                  <label for="settings-title">Role / Job Title</label>
+                  <input class="input" type="text" id="settings-title" placeholder="e.g. Product Designer">
+                </div>
+                <div class="field">
+                  <label for="settings-email">Email Address</label>
+                  <input class="input" type="email" id="settings-email" disabled>
+                </div>
+                <div class="field">
+                  <label>Avatar Accent Color</label>
+                  <div class="color-swatches" id="avatar-color-swatches"></div>
+                </div>
+                <div class="field">
+                  <label for="settings-theme">Workspace Theme</label>
+                  <select class="select" id="settings-theme">
+                    <option value="light">Light (Default Lavender &amp; White)</option>
+                    <option value="dark">Dark Mode</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn btn-primary" id="save-profile-btn">Save Profile</button>
+              </form>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-card-header">
+                <h2 class="panel-card-title">Security &amp; Session</h2>
+              </div>
+              <div id="password-alert" class="form-alert" role="alert"></div>
+              <form id="password-form" novalidate>
+                <div class="field">
+                  <label for="current-password">Current Password</label>
+                  <input class="input" type="password" id="current-password" autocomplete="current-password" required>
+                </div>
+                <div class="field">
+                  <label for="change-new-password">New Password</label>
+                  <input class="input" type="password" id="change-new-password" autocomplete="new-password" minlength="8" required>
+                  <p class="field-hint">At least 8 characters with uppercase, lowercase, and a number.</p>
+                </div>
+                <div class="field">
+                  <label for="change-confirm-password">Confirm New Password</label>
+                  <input class="input" type="password" id="change-confirm-password" autocomplete="new-password" required>
+                </div>
+                <button type="submit" class="btn btn-secondary" id="save-password-btn">Update Password</button>
+              </form>
+
+              <div class="dropdown-divider" style="margin:24px 0;"></div>
+              <h3 style="font-size:14.5px;margin-bottom:8px;">Sign Out</h3>
+              <p style="font-size:13px;color:var(--tf-text-secondary);margin-bottom:14px;">
+                End your active TeamFlow session on this device.
+              </p>
+              <button type="button" class="btn btn-danger" id="settings-logout-btn">Logout of TeamFlow</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Slide-in Notification Panel -->
+  <div class="notif-drawer-backdrop" id="notif-drawer-backdrop"></div>
+  <aside class="notif-drawer" id="notif-drawer" aria-label="Notifications panel">
+    <div class="dialog-header">
+      <h2 class="dialog-title">Notifications</h2>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <button type="button" class="btn btn-ghost btn-sm" id="drawer-mark-all-btn">Mark all read</button>
+        <button type="button" class="btn btn-ghost btn-icon" id="close-notif-drawer-btn" aria-label="Close notifications panel">
+          <i data-lucide="x" style="width:18px;height:18px;"></i>
+        </button>
+      </div>
+    </div>
+    <div id="notif-drawer-list" style="flex:1;overflow-y:auto;"></div>
+  </aside>
+
+  <!-- Create Workspace Modal -->
+  <dialog id="workspace-dialog" class="tf-dialog tf-dialog-sm" closedby="any" aria-labelledby="workspace-dialog-title">
+    <div class="dialog-header">
+      <h1 class="dialog-title" id="workspace-dialog-title">Create Workspace</h1>
+      <button type="button" class="btn btn-ghost btn-icon" data-close-dialog aria-label="Close modal">
+        <i data-lucide="x" style="width:18px;height:18px;"></i>
+      </button>
+    </div>
+    <form id="workspace-form" novalidate>
+      <div class="dialog-body">
+        <div id="workspace-form-alert" class="form-alert" role="alert"></div>
+        <div class="field">
+          <label for="workspace-name-input">Workspace Name</label>
+          <input class="input" type="text" id="workspace-name-input" required minlength="2" maxlength="80" placeholder="e.g. Acme Product Engineering" autofocus>
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label for="workspace-desc-input">Description</label>
+          <textarea class="textarea" id="workspace-desc-input" placeholder="Purpose of this workspace..."></textarea>
+        </div>
+      </div>
+      <div class="dialog-footer">
+        <button type="button" class="btn btn-secondary" data-close-dialog>Cancel</button>
+        <button type="submit" class="btn btn-primary" id="workspace-submit-btn">Create Workspace</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Create / Edit Project Modal (with Templates) -->
+  <dialog id="project-dialog" class="tf-dialog" closedby="any" aria-labelledby="project-dialog-title">
+    <div class="dialog-header">
+      <h1 class="dialog-title" id="project-dialog-title">Create Project</h1>
+      <button type="button" class="btn btn-ghost btn-icon" data-close-dialog aria-label="Close modal">
+        <i data-lucide="x" style="width:18px;height:18px;"></i>
+      </button>
+    </div>
+    <form id="project-form" novalidate>
+      <div class="dialog-body">
+        <div id="project-form-alert" class="form-alert" role="alert"></div>
+        <input type="hidden" id="project-edit-id">
+        <div class="field" id="project-template-field">
+          <label>Start From Template (optional)</label>
+          <div class="template-cards" id="project-template-cards"></div>
+        </div>
+        <div class="field">
+          <label for="project-name-input">Project Name</label>
+          <input class="input" type="text" id="project-name-input" required minlength="2" maxlength="100" placeholder="e.g. Q4 Product Launch" autofocus>
+        </div>
+        <div class="field">
+          <label for="project-desc-input">Description</label>
+          <textarea class="textarea" id="project-desc-input" placeholder="Describe goals, scope, and milestones..."></textarea>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+          <div class="field">
+            <label for="project-deadline-input">Deadline</label>
+            <input class="input" type="date" id="project-deadline-input">
+          </div>
+          <div class="field" id="project-status-field" style="display:none;">
+            <label for="project-status-input">Status</label>
+            <select class="select" id="project-status-input">
+              <option value="active">Active</option>
+              <option value="completed">Completed</option>
+              <option value="archived">Archived</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label>Project Color</label>
+          <div class="color-swatches" id="project-color-swatches"></div>
+        </div>
+        <div class="field" id="project-invites-field" style="margin-bottom:0;">
+          <label for="project-invites-input">Invite Members (comma-separated emails, optional)</label>
+          <input class="input" type="text" id="project-invites-input" placeholder="alex@company.com, maya@company.com">
+        </div>
+      </div>
+      <div class="dialog-footer">
+        <button type="button" class="btn btn-secondary" data-close-dialog>Cancel</button>
+        <button type="submit" class="btn btn-primary" id="project-submit-btn">Create Project</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Create Task Modal -->
+  <dialog id="task-dialog" class="tf-dialog" closedby="any" aria-labelledby="task-dialog-title">
+    <div class="dialog-header">
+      <h1 class="dialog-title" id="task-dialog-title">Create Task</h1>
+      <button type="button" class="btn btn-ghost btn-icon" data-close-dialog aria-label="Close modal">
+        <i data-lucide="x" style="width:18px;height:18px;"></i>
+      </button>
+    </div>
+    <form id="task-form" novalidate>
+      <div class="dialog-body">
+        <div id="task-form-alert" class="form-alert" role="alert"></div>
+        <div class="field" id="task-project-field">
+          <label for="task-project-select">Project</label>
+          <select class="select" id="task-project-select" required></select>
+        </div>
+        <div class="field">
+          <label for="task-title-input">Task Title</label>
+          <input class="input" type="text" id="task-title-input" required maxlength="160" placeholder="What needs to be done?" autofocus>
+        </div>
+        <div class="field">
+          <label for="task-desc-input">Description</label>
+          <textarea class="textarea" id="task-desc-input" placeholder="Add context, acceptance criteria, or notes..."></textarea>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+          <div class="field">
+            <label for="task-status-input">Status</label>
+            <select class="select" id="task-status-input">
+              <option value="backlog">Backlog</option>
+              <option value="todo" selected>To Do</option>
+              <option value="in_progress">In Progress</option>
+              <option value="done">Done</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="task-priority-input">Priority</label>
+            <select class="select" id="task-priority-input">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+              <option value="urgent">Urgent</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+          <div class="field">
+            <label for="task-assignee-input">Assign To</label>
+            <select class="select" id="task-assignee-input">
+              <option value="">Unassigned</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="task-due-input">Due Date</label>
+            <input class="input" type="date" id="task-due-input">
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label for="task-labels-input">Labels (comma-separated)</label>
+          <input class="input" type="text" id="task-labels-input" placeholder="frontend, api, urgent-fix">
+        </div>
+      </div>
+      <div class="dialog-footer">
+        <button type="button" class="btn btn-secondary" data-close-dialog>Cancel</button>
+        <button type="submit" class="btn btn-primary" id="task-submit-btn">Create Task</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Task Detail Modal: Subtasks, Dependencies, Attachments & @Mention Comments -->
+  <dialog id="task-detail-dialog" class="tf-dialog tf-dialog-lg" closedby="any" aria-labelledby="detail-task-heading">
+    <div class="dialog-header">
+      <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+        <span class="badge" id="detail-status-pill">TO DO</span>
+        <h1 class="dialog-title" id="detail-task-heading" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Task Details</h1>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <button type="button" class="btn btn-ghost btn-icon" id="detail-delete-task-btn" aria-label="Delete task" style="color:var(--tf-danger);">
+          <i data-lucide="trash-2" style="width:17px;height:17px;"></i>
+        </button>
+        <button type="button" class="btn btn-ghost btn-icon" data-close-dialog aria-label="Close modal">
+          <i data-lucide="x" style="width:18px;height:18px;"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="dialog-body">
+      <div class="task-detail-layout">
+        <!-- Left: Core Fields, Subtasks, Dependencies, Attachments, Comments -->
+        <div>
+          <form id="detail-edit-form">
+            <div class="field">
+              <label for="detail-title-input">Title</label>
+              <input class="input" type="text" id="detail-title-input" required>
+            </div>
+            <div class="field">
+              <label for="detail-desc-input">Description</label>
+              <textarea class="textarea" id="detail-desc-input" rows="3" placeholder="Add task details..."></textarea>
+            </div>
+            <div class="field">
+              <label for="detail-labels-input">Labels (comma-separated)</label>
+              <input class="input" type="text" id="detail-labels-input" placeholder="design, backend">
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm" id="detail-save-btn">Save Changes</button>
+          </form>
+
+          <!-- Subtasks & Checklists -->
+          <div class="detail-subsection">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+              <h2 style="font-size:14.5px;font-weight:600;margin:0;">Subtasks &amp; Checklist</h2>
+              <span style="font-size:12px;color:var(--tf-text-secondary);" id="detail-subtask-progress">0 / 0</span>
+            </div>
+            <div id="detail-subtasks-list" class="compact-list" style="margin-bottom:10px;"></div>
+            <form id="subtask-add-form" style="display:flex;gap:8px;">
+              <input type="text" class="input" id="subtask-new-input" placeholder="Add a checklist item..." maxlength="200">
+              <button type="submit" class="btn btn-secondary btn-sm">Add</button>
+            </form>
+          </div>
+
+          <!-- Task Dependencies -->
+          <div class="detail-subsection">
+            <h2 style="font-size:14.5px;font-weight:600;margin:0 0 10px;">Blocking Dependencies</h2>
+            <div id="detail-dependencies-list" class="compact-list" style="margin-bottom:10px;"></div>
+            <div style="display:flex;gap:8px;">
+              <select class="select" id="dependency-add-select" style="flex:1;">
+                <option value="">Link a blocking task...</option>
+              </select>
+              <button type="button" class="btn btn-secondary btn-sm" id="dependency-add-btn">Link</button>
+            </div>
+          </div>
+
+          <!-- File Attachments -->
+          <div class="detail-subsection">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+              <h2 style="font-size:14.5px;font-weight:600;margin:0;">Attachments</h2>
+              <span style="font-size:11.5px;color:var(--tf-text-secondary);">Max 5 MB</span>
+            </div>
+            <div id="detail-attachments-list" class="compact-list" style="margin-bottom:10px;"></div>
+            <form id="attachment-upload-form" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <input type="file" id="attachment-file-input" class="input" style="flex:1;padding:7px 10px;">
+              <button type="submit" class="btn btn-secondary btn-sm" id="attachment-upload-btn">Upload</button>
+            </form>
+          </div>
+
+          <!-- Comments & @Mentions -->
+          <div class="comments-section">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+              <h2 style="font-size:15px;font-weight:600;margin:0;">Comments &amp; @Mentions</h2>
+              <div id="mention-quick-chips" style="display:flex;gap:5px;flex-wrap:wrap;"></div>
+            </div>
+            <div id="detail-comments-list" class="comments-list"></div>
+            <form id="comment-form" style="display:flex;gap:8px;align-items:flex-start;">
+              <textarea class="textarea" id="comment-message-input" rows="2" placeholder="Write a comment... Use @Name to mention a teammate" required style="min-height:46px;flex:1;"></textarea>
+              <button type="submit" class="btn btn-primary" id="comment-submit-btn">Send</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Right: Status, Priority, Assignee, Dates -->
+        <aside class="task-meta-box">
+          <div class="field">
+            <label for="detail-status-select">Status</label>
+            <select class="select" id="detail-status-select">
+              <option value="backlog">Backlog</option>
+              <option value="todo">To Do</option>
+              <option value="in_progress">In Progress</option>
+              <option value="done">Done</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="detail-priority-select">Priority</label>
+            <select class="select" id="detail-priority-select">
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+              <option value="urgent">Urgent</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="detail-assignee-select">Assigned To</label>
+            <select class="select" id="detail-assignee-select">
+              <option value="">Unassigned</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="detail-due-input">Due Date</label>
+            <input class="input" type="date" id="detail-due-input">
+          </div>
+          <div style="font-size:12.5px;color:var(--tf-text-secondary);border-top:1px solid var(--tf-border);padding-top:12px;">
+            <div style="margin-bottom:4px;">Created: <strong id="detail-created-at">—</strong></div>
+            <div>Created by: <strong id="detail-created-by">—</strong></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Invite & Manage Project Members + RBAC Roles Modal -->
+  <dialog id="invite-dialog" class="tf-dialog" closedby="any" aria-labelledby="invite-dialog-title">
+    <div class="dialog-header">
+      <h1 class="dialog-title" id="invite-dialog-title">Project Members &amp; Roles</h1>
+      <button type="button" class="btn btn-ghost btn-icon" data-close-dialog aria-label="Close modal">
+        <i data-lucide="x" style="width:18px;height:18px;"></i>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <div id="invite-alert" class="form-alert" role="alert"></div>
+      <form id="invite-form">
+        <div class="field" id="invite-project-picker-field">
+          <label for="invite-project-select">Select Project</label>
+          <select class="select" id="invite-project-select"></select>
+        </div>
+        <div class="field">
+          <label for="invite-email-input">Invite Teammate by Email &amp; Role</label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input class="input" type="email" id="invite-email-input" placeholder="colleague@company.com" required autocomplete="off" style="flex:1;min-width:180px;">
+            <select class="select" id="invite-role-select" aria-label="Member role" style="width:115px;">
+              <option value="member" selected>Member</option>
+              <option value="admin">Admin</option>
+              <option value="viewer">Viewer</option>
+            </select>
+            <button type="submit" class="btn btn-primary" id="invite-submit-btn">Invite</button>
+          </div>
+          <div id="invite-lookup-results" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;"></div>
+        </div>
+      </form>
+
+      <h2 style="font-size:13.5px;font-weight:600;color:var(--tf-text-secondary);margin:18px 0 10px;">Current Members</h2>
+      <div id="invite-members-list" class="compact-list"></div>
+    </div>
+    <div class="dialog-footer">
+      <button type="button" class="btn btn-secondary" data-close-dialog>Done</button>
+    </div>
+  </dialog>
+
+  <!-- Delete Confirmation Modal -->
+  <dialog id="confirm-dialog" class="tf-dialog tf-dialog-sm" closedby="any" aria-labelledby="confirm-title">
+    <div class="dialog-header">
+      <h1 class="dialog-title" id="confirm-title">Confirm Delete</h1>
+      <button type="button" class="btn btn-ghost btn-icon" data-close-dialog aria-label="Close modal">
+        <i data-lucide="x" style="width:18px;height:18px;"></i>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <p id="confirm-message" style="font-size:14px;color:var(--tf-text-secondary);margin:0;">
+        Are you sure you want to proceed? This action cannot be undone.
+      </p>
+    </div>
+    <div class="dialog-footer">
+      <button type="button" class="btn btn-secondary" data-close-dialog autofocus>Cancel</button>
+      <button type="button" class="btn btn-danger" id="confirm-action-btn">Delete</button>
+    </div>
+  </dialog>
+
+  <script src="/vendor/lucide.min.js"></script>
+  <script src="/vendor/Sortable.min.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
